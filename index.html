@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope & Harmony | Cancer Awareness & Support</title>
+    
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons (Lightweight SVG icons) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* * ==========================================
+         * CSS VARIABLES & RESET
+         * ==========================================
+         */
+        :root {
+            /* Palette: Soft, supportive, trustworthy */
+            --primary: #d63384;      /* Deep Pink/Magenta */
+            --primary-light: #fce4ec; 
+            --secondary: #4a90e2;    /* Calming Blue */
+            --accent: #ffd700;       /* Gold/Hope */
+            
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --white: #ffffff;
+            --bg-light: #f9fafb;
+            --bg-off-white: #f3f4f6;
+            
+            --radius-md: 12px;
+            --radius-lg: 24px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            line-height: 1.2;
+            color: var(--text-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button, input, textarea {
+            font-family: inherit;
+        }
+
+        /* * ==========================================
+         * UTILITIES & LAYOUT
+         * ==========================================
+         */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .text-center { text-align: center; }
+        .text-primary { color: var(--primary); }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-8 { margin-bottom: 2rem; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 14px 0 rgba(214, 51, 132, 0.39);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background-color: #be206b;
+            box-shadow: 0 6px 20px 0 rgba(214, 51, 132, 0.23);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* * ==========================================
+         * HEADER / NAVIGATION
+         * ==========================================
+         */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* * ==========================================
+         * HERO SECTION
+         * ==========================================
+         */
+        .hero {
+            position: relative;
+            padding-top: 140px;
+            padding-bottom: 100px;
+            background: linear-gradient(135deg, #fff0f6 0%, #fff 100%);
+            overflow: hidden;
+        }
+
+        /* Abstract decorative shapes */
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 0;
+            opacity: 0.6;
+        }
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary-light);
+            top: -50px;
+            right: -50px;
+            filter: blur(60px);
+        }
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: #e0f2fe;
+            bottom: 50px;
+            left: -50px;
+            filter: blur(40px);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transform: rotate(2deg);
+            transition: var(--transition);
+        }
+
+        .hero-image-wrapper:hover {
+            transform: rotate(0);
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* * ==========================================
+         * MISSION / INFO SECTION
+         * ==========================================
+         */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .card h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* * ==========================================
+         * CONTACT SECTION
+         * ==========================================
+         */
+        .contact-section {
+            background-color: var(--bg-light);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            background: var(--white);
+            padding: 60px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-info {
+            padding-right: 20px;
+        }
+
+        .contact-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-item svg {
+            color: var(--primary);
+            min-width: 24px;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #fff;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Validation UI */
+        .form-control.error {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+
+        .form-control.success {
+            border-color: #10b981;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            opacity: 0;
+            transform: translateY(-5px);
+            transition: var(--transition);
+        }
+
+        .form-control.error + .error-message {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .form-success-banner {
+            background-color: #ecfdf5;
+            border: 1px solid #10b981;
+            color: #065f46;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none; /* Hidden by default */
+            align-items: center;
+            gap: 10px;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* * ==========================================
+         * FOOTER
+         * ==========================================
+         */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #9ca3af;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        /* * ==========================================
+         * RESPONSIVE DESIGN
+         * ==========================================
+         */
+        @media (max-width: 960px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-image-wrapper {
+                max-width: 500px;
+                margin: 0 auto;
+                transform: rotate(0);
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow-lg);
+                gap: 20px;
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <!-- Ribbon Icon -->
+                <i data-lucide="ribbon"></i>
+                Hope & Harmony
+            </a>
+            
+            <nav>
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div class="nav-links">
+                    <a href="#home" class="active">Home</a>
+                    <a href="#about">About Us</a>
+                    <a href="#resources">Resources</a>
+                    <a href="#contact">Get Involved</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Abstract Shapes for Background -->
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span style="color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">Together We Fight</span>
+                <h1>Empowering Lives Through Awareness & Support</h1>
+                <p>No one fights alone. We are dedicated to providing resources, emotional support, and a community for those affected by cancer. Join us in the journey of hope.</p>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; @media(min-width: 960px){justify-content: flex-start;}">
+                    <a href="#contact" class="btn btn-primary">Join the Cause</a>
+                    <a href="#about" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+            
+            <div class="hero-image-wrapper">
+                <!-- High quality placeholder from Unsplash -->
+                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80" alt="Group of people supporting each other">
+            </div>
+        </div>
+    </section>
+
+    <!-- Awareness / Stats Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="text-center" style="max-width: 700px; margin: 0 auto 60px;">
+                <h2 class="mb-4">Why Awareness Matters</h2>
+                <p style="color: var(--text-light);">Early detection saves lives. By spreading knowledge and fostering a supportive environment, we turn fear into action and isolation into community.</p>
+            </div>
+
+            <div class="info-cards">
+                <div class="card">
+                    <div class="card-icon">
+                        <i data-lucide="heart-handshake"></i>
+                    </div>
+                    <h3>Community Support</h3>
+                    <p>Connect with survivors, patients, and caregivers. Share stories, find comfort, and build lasting bonds.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i data-lucide="stethoscope"></i>
+                    </div>
+                    <h3>Early Detection</h3>
+                    <p>Learn about screening guidelines, self-exams, and symptoms to watch for. Knowledge is your best defense.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i data-lucide="sprout"></i>
+                    </div>
+                    <h3>Wellness Resources</h3>
+                    <p>Access nutritional guides, mental health workshops, and rehabilitation programs tailored for recovery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Support Form Section -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <div class="contact-container">
+                <!-- Left Side: Info -->
+                <div class="contact-info">
+                    <h2>Get in Touch</h2>
+                    <p>Whether you need support, want to volunteer, or just have a question, we are here to listen.</p>
+                    
+                    <div class="info-item">
+                        <i data-lucide="map-pin"></i>
+                        <div>
+                            <h5 style="font-weight: 600;">Visit Us</h5>
+                            <span style="color: var(--text-light); font-size: 0.9rem;">123 Hope Avenue, Wellness City</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i data-lucide="mail"></i>
+                        <div>
+                            <h5 style="font-weight: 600;">Email Us</h5>
+                            <span style="color: var(--text-light); font-size: 0.9rem;">support@hopeharmony.org</span>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i data-lucide="phone"></i>
+                        <div>
+                            <h5 style="font-weight: 600;">Helpline</h5>
+                            <span style="color: var(--text-light); font-size: 0.9rem;">+1 (555) 123-4567</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Form -->
+                <div class="contact-form-wrapper">
+                    <!-- Success Banner (Hidden by default) -->
+                    <div id="successBanner" class="form-success-banner">
+                        <i data-lucide="check-circle"></i>
+                        <div>
+                            <strong>Message Sent!</strong>
+                            <div style="font-size: 0.9rem;">We'll get back to you within 24 hours.</div>
+                        </div>
+                    </div>
+
+                    <form id="supportForm" novalidate>
+                        <div class="form-group">
+                            <label for="name" class="form-label">Full Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="John Doe">
+                            <div class="error-message">
+                                <i data-lucide="alert-circle" style="width: 14px; height: 14px;"></i>
+                                <span>Please enter your full name.</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="john@example.com">
+                            <div class="error-message">
+                                <i data-lucide="alert-circle" style="width: 14px; height: 14px;"></i>
+                                <span>Please enter a valid email address.</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" class="form-label">Your Message</label>
+                            <textarea id="message" class="form-control" placeholder="How can we help you?"></textarea>
+                            <div class="error-message">
+                                <i data-lucide="alert-circle" style="width: 14px; height: 14px;"></i>
+                                <span>Please enter a message.</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="color: white; margin-bottom: 20px;">
+                        <i data-lucide="ribbon"></i>
+                        Hope & Harmony
+                    </div>
+                    <p style="color: #9ca3af; font-size: 0.9rem; line-height: 1.6;">
+                        Dedicated to fighting cancer through awareness, support, and research. Together we are stronger.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter / X</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 Hope & Harmony Foundation. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // Toggle icon between menu and x
+            const icon = menuBtn.querySelector('svg');
+            if (navLinks.classList.contains('active')) {
+                // Ideally replace icon, but for simplicity we keep it or just toggle class
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Form Validation
+        const form = document.getElementById('supportForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const messageInput = document.getElementById('message');
+        const successBanner = document.getElementById('successBanner');
+
+        // Regex for basic email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        const validateField = (input, condition) => {
+            if (condition) {
+                input.classList.remove('error');
+                input.classList.add('success');
+                return true;
+            } else {
+                input.classList.add('error');
+                input.classList.remove('success');
+                return false;
+            }
+        };
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Validate Name (Not empty)
+            const isNameValid = validateField(nameInput, nameInput.value.trim() !== '');
+
+            // Validate Email (Regex)
+            const isEmailValid = validateField(emailInput, emailRegex.test(emailInput.value.trim()));
+
+            // Validate Message (Not empty)
+            const isMessageValid = validateField(messageInput, messageInput.value.trim() !== '');
+
+            if (isNameValid && isEmailValid && isMessageValid) {
+                // Simulate Form Submission
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerText;
+                
+                submitBtn.innerText = 'Sending...';
+                submitBtn.disabled = true;
+
+                // Simulate network delay
+                setTimeout(() => {
+                    form.reset();
+                    // Remove success classes
+                    [nameInput, emailInput, messageInput].forEach(input => input.classList.remove('success'));
+                    
+                    submitBtn.innerText = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // Show success banner
+                    successBanner.style.display = 'flex';
+                    
+                    // Hide banner after 5 seconds
+                    setTimeout(() => {
+                        successBanner.style.display = 'none';
+                    }, 5000);
+                }, 1500);
+            }
+        });
+
+        // Real-time validation (optional polish)
+        [nameInput, emailInput, messageInput].forEach(input => {
+            input.addEventListener('input', () => {
+                if (input.classList.contains('error')) {
+                    input.classList.remove('error');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
